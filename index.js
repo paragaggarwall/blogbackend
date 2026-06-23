@@ -11,17 +11,6 @@ import path from 'path';
 
 dotenv.config();
 
-mongoose.set('bufferCommands', false);
-mongoose.connect(process.env.MONGO, {
-    serverSelectionTimeoutMS: 10000,
-    socketTimeoutMS: 45000,
-})
-    .then(() => {
-        console.log('MongoDB :  Connected');
-    }).catch((err) => {
-        console.log(err);
-    });
-
 const __dirname = path.resolve();
 const app = express();
 
@@ -48,6 +37,26 @@ app.use((err, req, res, next) => {
         statusCode,
         message,
     })
+});
+
+// Cached connection for serverless
+let isConnected = false;
+
+async function connectDB() {
+    if (isConnected) return;
+    await mongoose.connect(process.env.MONGO);
+    isConnected = true;
+    console.log('MongoDB: Connected');
+}
+
+// Middleware to ensure DB is connected before every request
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (err) {
+        next(err);
+    }
 });
 
 if (process.env.NODE_ENV !== 'production') {
