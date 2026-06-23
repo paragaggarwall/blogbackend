@@ -11,7 +11,11 @@ import path from 'path';
 
 dotenv.config();
 
-mongoose.connect(process.env.MONGO)
+mongoose.set('bufferCommands', false);
+mongoose.connect(process.env.MONGO, {
+    serverSelectionTimeoutMS: 10000,
+    socketTimeoutMS: 45000,
+})
     .then(() => {
         console.log('MongoDB :  Connected');
     }).catch((err) => {
