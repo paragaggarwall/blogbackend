@@ -8,12 +8,16 @@ import commentRoute from './routes/commentRoute.js'
 import uploadRoutes from './routes/uploadRoute.js'
 import cookieParser from 'cookie-parser';
 import path from 'path';
+import cors from 'cors';
 
 dotenv.config();
 
 const __dirname = path.resolve();
 const app = express();
-
+app.use(cors({
+    origin: ['http://localhost:5173'],
+    credentials: true,
+}));
 async function connectDB() {
     if (mongoose.connection.readyState >= 1) return;
 
