@@ -1,7 +1,6 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-// import cors from 'cors'
 import userRoutes from './routes/userRoute.js'
 import authRoutes from './routes/authRoute.js'
 import postRoutes from './routes/postRoute.js'
@@ -9,8 +8,8 @@ import commentRoute from './routes/commentRoute.js'
 import uploadRoutes from './routes/uploadRoute.js'
 import cookieParser from 'cookie-parser';
 import path from 'path';
-dotenv.config();
 
+dotenv.config();
 
 mongoose.connect(process.env.MONGO)
     .then(() => {
@@ -18,17 +17,13 @@ mongoose.connect(process.env.MONGO)
     }).catch((err) => {
         console.log(err);
     });
+
 const __dirname = path.resolve();
 const app = express();
+
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
 app.use(cookieParser());
-
-if (process.env.NODE_ENV !== 'production') {
-    app.listen(3000, () => {
-        console.log('Server running');
-    });
-}
 
 app.use('/api/user', userRoutes);
 app.use('/api/auth', authRoutes);
@@ -51,3 +46,10 @@ app.use((err, req, res, next) => {
     })
 });
 
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(3000, () => {
+        console.log('Server running');
+    });
+}
+
+export default app;
