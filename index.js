@@ -13,35 +13,36 @@ dotenv.config();
 
 
 mongoose.connect(process.env.MONGO)
-.then(()=>{
-    console.log('MongoDB :  Connected');
-}).catch((err)=>{
-    console.log(err);
-});
+    .then(() => {
+        console.log('MongoDB :  Connected');
+    }).catch((err) => {
+        console.log(err);
+    });
 const __dirname = path.resolve();
 const app = express();
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
 app.use(cookieParser());
 
-app.listen(3000, ()=>{
-        console.log('Server port : 3000');
-    }
-);
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(3000, () => {
+        console.log('Server running');
+    });
+}
 
-app.use('/api/user',userRoutes);
-app.use('/api/auth',authRoutes);
+app.use('/api/user', userRoutes);
+app.use('/api/auth', authRoutes);
 app.use('/api/post', postRoutes);
-app.use('/api/comment',commentRoute);
+app.use('/api/comment', commentRoute);
 app.use('/api/upload', uploadRoutes);
 
-app.use(express.static(path.join( __dirname,'/Blog/dist')));
-app.get('*', (req,res) => {
-    res.sendFile(path.join(__dirname,'Blog', 'dist','index.html'));
+app.use(express.static(path.join(__dirname, '/Blog/dist')));
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'Blog', 'dist', 'index.html'));
 });
 
-app.use((err, req, res, next)=>{
-    const statusCode= err.statusCode || 500;
+app.use((err, req, res, next) => {
+    const statusCode = err.statusCode || 500;
     const message = err.message || "Internal Server Error"
     res.status(statusCode).json({
         success: false,
