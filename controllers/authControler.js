@@ -52,7 +52,10 @@ export const signin = async (req, res, next) => {
     if (!validPassword) {
       return next(errorHandler(400, "Invalid Password"));
     }
-    const token = jwt.sign({ id: validUser._id, isAdmin: validUser.isAdmin }, process.env.JWT_SECRET);
+    const token = jwt.sign(
+      { id: validUser._id, isAdmin: validUser.isAdmin },
+      process.env.JWT_SECRET,
+    );
 
     const { password: pass, ...rest } = validUser._doc;
 
@@ -60,11 +63,11 @@ export const signin = async (req, res, next) => {
       .status(200)
       .cookie("access_token", token, {
         httpOnly: true,
+        secure: true, // required when sameSite is "none"
+        sameSite: "none", // lowercase key, lowercase value
       })
       .json(rest);
   } catch (error) {
     next(error);
   }
 };
-
-
