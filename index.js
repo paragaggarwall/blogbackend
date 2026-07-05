@@ -15,7 +15,7 @@ dotenv.config();
 const __dirname = path.resolve();
 const app = express();
 app.use(cors({
-    origin: ['http://localhost:5173', 'https://blog-com-brown.vercel.app'],
+    origin: ['http://localhost:5173', 'https://blog-com-brown.vercel.app', 'https://blog.paragaggarwall.com'],
     credentials: true,
 }));
 async function connectDB() {
