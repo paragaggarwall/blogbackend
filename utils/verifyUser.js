@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken';
 import { errorHandler } from './error.js';
 export const verifyToken = (req, res, next) => {
   const token = req.cookies.access_token;
-  console.log({ token });
+  console.log({ token }, req);
 
   if (!token) {
     console.log("No token provided");
